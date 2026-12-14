@@ -1,4 +1,4 @@
-package com.ezzenix.smoothgui.mixin;
+package com.ezzenix.smoothgui.mixin.screens;
 
 import com.ezzenix.smoothgui.SmoothGui;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -15,14 +15,19 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(InventoryScreen.class)
 public class InventoryScreenMixin {
-	//? >=1.21.6 {
+	//? if >=1.21.6 {
 	@ModifyArgs(
 		//~ if >=26.1 'renderBg' -> 'extractBackground'
 		method = "extractBackground",
 		at = @At(
 			value = "INVOKE",
-			//~ if >=26.1 'renderEntityInInventoryFollowsMouse' -> 'extractEntityInInventoryFollowsMouse'
+			//? if >=26.4 {
+			/*target = "Lnet/minecraft/client/gui/screens/social/EntityPortraitWidget;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIFFLnet/minecraft/world/entity/Entity;)V"
+			*///? } else if >=26.1 {
 			target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;extractEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V"
+			//? } else {
+			/*target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;renderEntityInInventoryFollowsMouse(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIIFFFLnet/minecraft/world/entity/LivingEntity;)V"
+			*///? }
 		)
 	)
 	private static void shiftEntityBoundingBox(Args args) {
@@ -32,7 +37,7 @@ public class InventoryScreenMixin {
 		args.set(4, (int) args.get(4) - displacement);
 	}
 
-	//? <1.21.11 {
+	//? if <1.21.11 {
 	/*@WrapOperation(
 		//~ if neoforge 'renderEntityInInventoryFollowsMouse' -> 'renderEntityInInventoryFollowsAngle'
 		method = "renderEntityInInventoryFollowsMouse",

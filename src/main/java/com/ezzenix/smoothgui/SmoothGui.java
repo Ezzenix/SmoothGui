@@ -46,6 +46,7 @@ public class SmoothGui implements ModInitializer {
 
 	private static final Set<Class<?>> BLOCKED_SCREEN_CLASSES = Set.of(
 		ChatScreen.class,
+		DeathScreen.class,
 		LevelLoadingScreen.class,
 		//? if <=1.20.4
 		//GenericDirtMessageScreen.class,

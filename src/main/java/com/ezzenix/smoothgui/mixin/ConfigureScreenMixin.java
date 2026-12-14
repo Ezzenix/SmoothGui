@@ -69,7 +69,7 @@ public abstract class ConfigureScreenMixin implements IConfigureScreen {
 		/*graphics.pose().pushPose();
 		graphics.pose().translate(0, 0, 1);
 		*///? }
-		this.smoothgui$button.extractRenderState(graphics, mouseX, mouseY, a);
+		this.smoothgui$button.extractRenderState(graphics/*? if <26.4 {*/ , mouseX, mouseY, a/*?}*/);
 		//? if <1.21.6 {
 		/*graphics.pose().popPose();
 		*///? }

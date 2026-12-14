@@ -31,7 +31,9 @@ public class HudMixin {
 		at = @At(
 			value = "INVOKE",
 			target =
-				//? if >=26.3 {
+				//? if >=26.4 {
+				/*"Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+				*///? } else if >=26.3 {
 				/*"Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
 				*///? } else if >=26.1 {
 				"Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",

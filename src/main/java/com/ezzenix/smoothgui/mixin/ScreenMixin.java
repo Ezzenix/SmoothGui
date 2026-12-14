@@ -38,17 +38,22 @@ public class ScreenMixin {
 		//? if <1.21.9
 		//method = "renderWithTooltip"
 	)
-	private void wrapScreenRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+	private void wrapScreenRender(GuiGraphicsExtractor graphics, /*? if <26.4 {*/ int mouseX, int mouseY, float a, /*?}*/ Operation<Void> original) {
+		//? if >=26.4 {
+		/*int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		float a = graphics.partialTicks();
+		*///? }
 		SmoothGui.partialTick = a;
 		SmoothGui.onRender((Screen)(Object)this);
-		SmoothGui.wrap(graphics, () -> original.call(graphics, mouseX, mouseY + (int)SmoothGui.displacement, a));
+		SmoothGui.wrap(graphics, () -> original.call(graphics /*? if <26.4 {*/ , mouseX, mouseY + (int)SmoothGui.displacement, a /*?}*/));
 		SmoothGui.onRenderEnd(graphics);
 		IConfigureScreen.of((Screen)(Object)this).smoothgui$extractRenderState(graphics, mouseX, mouseY, a);
 	}
 	//~ if >=26.1 'render' -> 'extract'
 	@WrapMethod(method = "extractBackground")
-	private void wrapBackgroundRender(GuiGraphicsExtractor graphics, /*? if >=1.20.2 {*/ int mouseX, int mouseY, float a, /*?}*/ Operation<Void> original) {
-		SmoothGui.wrapInverse(graphics, () -> original.call(graphics/*? if >=1.20.2 {*/ , mouseX, mouseY, a/*?}*/));
+	private void wrapBackgroundRender(GuiGraphicsExtractor graphics, /*? if >=1.20.2 && <26.4 {*/ int mouseX, int mouseY, float a, /*?}*/ Operation<Void> original) {
+		SmoothGui.wrapInverse(graphics, () -> original.call(graphics/*? if >=1.20.2 && <26.4 {*/ , mouseX, mouseY, a/*?}*/));
 	}
 	//~ if >=26.1 'render' -> 'extract'
 	@WrapMethod(method = "extractTransparentBackground")
@@ -122,7 +127,7 @@ public class ScreenMixin {
 		if (!ModConfig.modifyBackground) return;
 		ci.cancel();
 
-		//? >=1.20.5
+		//? if >=1.20.5
 		renderBackgroundBlur(graphics);
 
         if (ModConfig.backgroundOpacity == 0) return;
@@ -161,7 +166,7 @@ public class ScreenMixin {
 		Screen blur
 	 */
 
-	//? >=1.20.5 {
+	//? if >=1.20.5 {
 	//? if >=1.21.6 {
 	//~ if >=26.1 'renderBlurredBackground' -> 'extractBlurredBackground'
 	@Shadow protected void extractBlurredBackground(GuiGraphicsExtractor graphics) {}

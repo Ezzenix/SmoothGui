@@ -7,18 +7,18 @@
 	"mixins": [],
 	"client": [
 		"ConfigureScreenMixin",
-		"CreativeModeInventoryScreenMixin",
 		"GameRendererMixin",
 		"GraphicsMixin",
 		"GuiMixin",
 		"HudMixin",
-		"InventoryScreenMixin",
 		"MinecraftMixin",
 		"MouseHandlerMixin",
 		"ScreenMixin",
 		"accessor.GuiGraphicAccessor",
 		"accessor.GuiRenderStateAccessor",
-		"compat.EmiCompatMixin"
+		"compat.EmiCompatMixin",
+		"screens.CreativeModeInventoryScreenMixin",
+		"screens.InventoryScreenMixin"
 	],
 	"server": [],
 	"injectors": {

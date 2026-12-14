@@ -12,12 +12,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-//? if >=1.21.5
-import net.minecraft.client.renderer.RenderPipelines;
-
-//? if >=1.21.2 && <=1.21.5
-//import net.minecraft.client.renderer.RenderType;
-
 //? if >=1.21.9
 import net.minecraft.client.input.KeyEvent;
 
@@ -52,8 +46,8 @@ public class SmoothConfigScreen extends ConfigScreen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/ , int mouseX, int mouseY, float delta/*?}*/) {
+		super.extractRenderState(graphics/*? if <26.4 {*/ , mouseX, mouseY, delta/*?}*/);
 		if (!showPreview) return;
 
 		int rowCount = 3;
@@ -72,20 +66,27 @@ public class SmoothConfigScreen extends ConfigScreen {
 
 		em.translate(0, -displacement);
 
-		int xo = (this.width - imageWidth) / 2;
-		int yo = (this.height - imageHeight) / 2;
-		//? if >=1.21.6 {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, xo, yo, 0.0F, 0.0F, imageWidth, rowCount * 18 + 17, 256, 256);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, xo, yo + rowCount * 18 + 17, 0.0F, 126.0F, imageWidth, 96, 256, 256);
-		//? } else if >=1.21.2 {
-		/*graphics.blit(RenderType::guiTextured, CONTAINER_BACKGROUND, xo, yo, 0.0F, 0.0F, imageWidth, rowCount * 18 + 17, 256, 256);
-		graphics.blit(RenderType::guiTextured, CONTAINER_BACKGROUND, xo, yo + rowCount * 18 + 17, 0.0F, 126.0F, imageWidth, 96, 256, 256);
-		*///? } else {
-		/*graphics.blit(CONTAINER_BACKGROUND, xo, yo, 0.0F, 0.0F, imageWidth, rowCount * 18 + 17, 256, 256);
-		graphics.blit(CONTAINER_BACKGROUND, xo, yo + rowCount * 18 + 17, 0.0F, 126.0F, imageWidth, 96, 256, 256);
-		*///? }
+		int x0 = (this.width - imageWidth) / 2;
+		int y0 = (this.height - imageHeight) / 2;
+
+		blitTexture(graphics, CONTAINER_BACKGROUND, x0, y0, 0.0F, 0.0F, imageWidth, rowCount * 18 + 17, 256, 256);
+		blitTexture(graphics, CONTAINER_BACKGROUND, x0, y0 + rowCount * 18 + 17, 0.0F, 126.0F, imageWidth, 96, 256, 256);
 
 		em.popMatrix();
+	}
+
+	private void blitTexture(GuiGraphicsExtractor graphics, Identifier identifier, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
+		graphics.blit(
+			//? if >=26.4 {
+			/*net.minecraft.client.gui.GuiPipeline.TEXTURED,
+			*///? } else if >=1.21.6 {
+			net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+			 //? } else if >=1.21.2 {
+			/*net.minecraft.client.renderer.RenderType::guiTextured,
+			 *///? }
+			identifier,
+			x, y, u, v, width, height, textureWidth, textureHeight
+		);
 	}
 
 	@Override

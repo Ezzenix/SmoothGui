@@ -7,7 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(Gui.class)
 public class GuiMixin {
@@ -23,4 +25,18 @@ public class GuiMixin {
 		SmoothGui.onScreenChanged(this.screen, screen);
 	}
 	//? }
+
+	//? if >=26.4 {
+	/*@ModifyArgs(
+		method = "extractRenderState",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;<init>(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;II)V"
+		)
+	)
+	private static void shiftGraphicsMouseY(Args args) {
+		int displacement = (int) SmoothGui.displacement; // this is value from previous frame but i do not care
+		args.set(3, (int) args.get(3) + displacement);
+	}
+	*///? }
 }
